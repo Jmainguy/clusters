@@ -24,7 +24,7 @@ spec:
         image:
           repository: zot.soh.re
           name: jmainguy/hey.soh.re
-          tag: "v2.0.1"
+          tag: "v2.0.2"
           pullPolicy: IfNotPresent
 
   destination:
