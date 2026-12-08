@@ -31,7 +31,7 @@ spec:
         persistence:
           - name: data
             mountPath: /var/www/html
-            size: "80Gi"
+            size: "160Gi"
             accessMode: ReadWriteOnce
         postgres:
           enabled: true
