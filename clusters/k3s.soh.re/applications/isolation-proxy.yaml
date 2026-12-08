@@ -8,7 +8,7 @@ spec:
   source:
     chart: jmainguy/isolation-proxy-operator
     repoURL: zot.soh.re
-    targetRevision: 1.1.2
+    targetRevision: 1.1.3
     helm:
       releaseName: isolation-proxy-operator
       values: |
