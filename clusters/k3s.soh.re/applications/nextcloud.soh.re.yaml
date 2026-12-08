@@ -16,7 +16,7 @@ spec:
         image:
           name: nextcloud
           repository: docker.io
-          tag: 34.0.3
+          tag: 35.0.3
           pullPolicy: "Always"
         env:
           OVERWRITEPROTOCOL: https
