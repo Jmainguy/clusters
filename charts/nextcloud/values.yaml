@@ -1,0 +1,40 @@
+webapp:
+  name: nextcloud
+  replicaCount: 1
+  image:
+    name: nextcloud
+    repository: docker.io
+    tag: 35.0.3
+    pullPolicy: "Always"
+  env:
+    OVERWRITEPROTOCOL: https
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 80
+    name: nextcloud
+  virtualService:
+    hosts:
+      - "nextcloud.soh.re"
+  configMaps:
+    - name: nextcloud-apache-sites
+      mountPath: /etc/apache2/sites-enabled
+      data:
+        nextcloud.conf: |
+          Include /etc/apache2/sites-available/000-default.conf
+          Header always set Strict-Transport-Security "max-age=15552000"
+  persistence:
+    - name: data
+      mountPath: /var/www/html
+      size: "160Gi"
+      accessMode: ReadWriteOnce
+  postgres:
+    enabled: true
+    name: postgres-cluster
+    instances: 2
+    storage:
+      size: 10Gi
+    bootstrap:
+      initdb:
+        database: nextcloud
+        owner: nextcloud

@@ -6,44 +6,9 @@ metadata:
 spec:
   project: default
   source:
-    chart: jmainguy/helm-webapp
-    repoURL: zot.soh.re
-    targetRevision: 4.2.3
-    helm:
-      values: |
-        name: nextcloud
-        replicaCount: 1
-        image:
-          name: nextcloud
-          repository: docker.io
-          tag: 35.0.3
-          pullPolicy: "Always"
-        env:
-          OVERWRITEPROTOCOL: https
-        service:
-          type: ClusterIP
-          port: 80
-          targetPort: 80
-          name: nextcloud
-        virtualService: 
-          hosts:
-            - "nextcloud.soh.re"
-        persistence:
-          - name: data
-            mountPath: /var/www/html
-            size: "160Gi"
-            accessMode: ReadWriteOnce
-        postgres:
-          enabled: true
-          name: postgres-cluster
-          instances: 2
-          storage:
-            size: 10Gi
-          bootstrap:
-            initdb:
-              database: nextcloud
-              owner: nextcloud
-
+    repoURL: https://github.com/jmainguy/clusters.git
+    targetRevision: main
+    path: charts/nextcloud
   destination:
     name: k3s.soh.re
     namespace: nextcloud-soh-re

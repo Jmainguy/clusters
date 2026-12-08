@@ -1,0 +1,6 @@
+dependencies:
+- name: helm-webapp
+  repository: oci://zot.soh.re/jmainguy
+  version: 4.2.3
+digest: sha256:245f068a2d3eff43fec7fc849acdc25b46741f5f486885203177b1e95e41819b
+generated: "2026-12-08T16:55:29.928514105-05:00"

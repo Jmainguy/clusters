@@ -1,0 +1,42 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nextcloud-cron
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      app: nextcloud
+                  topologyKey: kubernetes.io/hostname
+          containers:
+            - name: cron
+              image: "{{ .Values.webapp.image.repository }}/{{ .Values.webapp.image.name }}:{{ .Values.webapp.image.tag }}"
+              command: ["php", "-f", "/var/www/html/cron.php"]
+              securityContext:
+                runAsUser: 33
+                runAsGroup: 33
+              env:
+                {{- range $key, $value := .Values.webapp.env }}
+                - name: {{ $key }}
+                  value: {{ $value | quote }}
+                {{- end }}
+              volumeMounts:
+                - name: data
+                  mountPath: /var/www/html
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: nextcloud-data-pvc
