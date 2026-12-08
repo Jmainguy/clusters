@@ -12,6 +12,11 @@ spec:
     helm:
       values: |
         serverIPAddress: 10.0.1.134/32
+        metallb:
+          frr-k8s:
+            frrk8s:
+              # Let the replacement webhook start alongside the old one on this single node.
+              webhookPort: 19444
   destination:
     name: oracle-arm64-k3s
     namespace: metallb
