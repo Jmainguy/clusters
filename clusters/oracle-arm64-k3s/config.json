@@ -1,7 +1,7 @@
 {
   "cluster": {
     "name": "oracle-arm64-k3s",
-    "istioRevision": "2147ed30eec2058e9ce6649f2997422bafe9184b",
-    "externalSecretsVersion": "2.10.0"
+    "istioRevision": "edb96388a48e5f8203a3e1f50252911fba98a5b4",
+    "externalSecretsVersion": "2.11.0"
   }
 }
