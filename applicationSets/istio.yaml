@@ -20,7 +20,7 @@ spec:
       project: default
       source:
         repoURL: https://github.com/jmainguy/helm-charts
-        targetRevision: main
+        targetRevision: '{{ .cluster.istioRevision }}'
         path: istio
         helm:
           releaseName: "istio"  # Set the release name explicitly
