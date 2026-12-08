@@ -2,6 +2,6 @@
   "cluster": {
     "name": "k3s.soh.re",
     "istioRevision": "7ffc14c1ced2e7e10ebe7ca327b2dea29027209f",
-    "externalSecretsVersion": "2.14.0"
+    "externalSecretsVersion": "2.15.0"
   }
 }
