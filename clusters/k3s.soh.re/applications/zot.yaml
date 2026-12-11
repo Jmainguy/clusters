@@ -16,7 +16,7 @@ spec:
       valuesObject:
         ha:
           storage:
-            expandedSize: 40Gi
+            expandedSize: 80Gi
   destination:
     name: k3s.soh.re
     namespace: zot
