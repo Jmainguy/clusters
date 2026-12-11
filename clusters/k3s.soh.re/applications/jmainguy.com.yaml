@@ -16,7 +16,7 @@ spec:
         image:
           repository: zot.soh.re
           name: jmainguy/jmainguy.com
-          tag: v1.15.65
+          tag: v1.15.66
           pullPolicy: Always
         service:
           type: ClusterIP
