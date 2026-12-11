@@ -13,6 +13,10 @@ spec:
     path: zot
     helm:
       releaseName: zot-ha
+      valuesObject:
+        ha:
+          storage:
+            expandedSize: 40Gi
   destination:
     name: k3s.soh.re
     namespace: zot
