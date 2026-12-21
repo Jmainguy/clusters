@@ -1,7 +1,7 @@
 {
   "cluster": {
     "name": "k3s.soh.re",
-    "istioRevision": "7ffc14c1ced2e7e10ebe7ca327b2dea29027209f",
+    "istioRevision": "0c281cc66a8e0d0cce252d798fd3aef37e1d6173",
     "externalSecretsVersion": "2.15.0"
   }
 }
