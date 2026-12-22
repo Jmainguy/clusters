@@ -1,0 +1,77 @@
+apiVersion: external-secrets.io/v1
+kind: ClusterSecretStore
+spec:
+  provider:
+    github:
+      appID: 2267752
+      auth:
+        privateKey:
+          key: privateKey.pem
+          name: github-app-private-key
+          namespace: github-secrets
+      installationID: 94022774
+      organization: jmainguy
+      repository: family-ledger
+      secretType: Actions
+      url: https://github.com/
+metadata:
+  name: github-jmainguy-family-ledger
+---
+apiVersion: external-secrets.io/v1alpha1
+kind: PushSecret
+spec:
+  data:
+  - conversionStrategy: None
+    match:
+      remoteRef:
+        remoteKey: NOTATION_PRIVATE_KEY
+      secretKey: NOTATION_PRIVATE_KEY
+  - conversionStrategy: None
+    match:
+      remoteRef:
+        remoteKey: NOTATION_CERTIFICATE_CHAIN
+      secretKey: NOTATION_CERTIFICATE_CHAIN
+  - conversionStrategy: None
+    match:
+      remoteRef:
+        remoteKey: NOTATION_CA_CERTIFICATE
+      secretKey: NOTATION_CA_CERTIFICATE
+  deletionPolicy: Delete
+  refreshInterval: 1h0m0s
+  secretStoreRefs:
+  - kind: ClusterSecretStore
+    name: github-jmainguy-family-ledger
+  selector:
+    secret:
+      name: github-secrets
+  updatePolicy: Replace
+metadata:
+  namespace: github-secrets
+  name: github-jmainguy-family-ledger-signing
+---
+apiVersion: external-secrets.io/v1alpha1
+kind: PushSecret
+spec:
+  data:
+  - conversionStrategy: None
+    match:
+      remoteRef:
+        remoteKey: DOCKER_USERNAME
+      secretKey: DOCKER_USERNAME
+  - conversionStrategy: None
+    match:
+      remoteRef:
+        remoteKey: DOCKER_PASSWORD
+      secretKey: DOCKER_PASSWORD
+  deletionPolicy: Delete
+  refreshInterval: 1h0m0s
+  secretStoreRefs:
+  - kind: ClusterSecretStore
+    name: github-jmainguy-family-ledger
+  selector:
+    secret:
+      name: github-secrets-standouthost
+  updatePolicy: Replace
+metadata:
+  namespace: github-secrets
+  name: github-jmainguy-family-ledger-registry
