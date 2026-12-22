@@ -25,6 +25,7 @@ spec:
     metadata:
       labels:
         app: family-ledger
+        app.kubernetes.io/version: "1.0.1"
     spec:
       automountServiceAccountToken: false
       imagePullSecrets:
@@ -39,6 +40,7 @@ spec:
       containers:
         - name: ledger
           image: zot.standouthost.com/jmainguy/family-ledger:v1.0.1@sha256:8a26b57fdb9af7d94ec1cb600c08e25812000d5f535378f1f0d25f01519f784b
+          imagePullPolicy: IfNotPresent
           args: ["-db", "/data/ledger.db", "-port", "8080", "host"]
           ports:
             - name: http
