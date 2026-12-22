@@ -1,0 +1,81 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: family-soh-re
+spec:
+  selector:
+    app: family-ledger
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: family-ledger
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: family-ledger
+  template:
+    metadata:
+      labels:
+        app: family-ledger
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: zot-standouthost-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: ledger
+          image: zot.standouthost.com/jmainguy/family-ledger:v1.0.1@sha256:8a26b57fdb9af7d94ec1cb600c08e25812000d5f535378f1f0d25f01519f784b
+          args: ["-db", "/data/ledger.db", "-port", "8080", "host"]
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: family-access
+          env:
+            - name: LEDGER_ORIGIN
+              value: https://family.soh.re
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: scratch
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: ledger-data
+        - name: scratch
+          emptyDir:
+            sizeLimit: 4Gi
