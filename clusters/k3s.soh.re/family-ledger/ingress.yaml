@@ -1,0 +1,64 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: family-soh-re-vs
+  namespace: family-soh-re
+spec:
+  gateways:
+  - istio-system/family-soh-re-gateway
+  hosts:
+  - family.soh.re
+  http:
+  - match:
+    - scheme:
+        exact: http
+      uri:
+        prefix: /
+    redirect:
+      redirectCode: 308
+      scheme: https
+  - route:
+    - destination:
+        host: family-soh-re
+        port:
+          number: 80
+---
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: family-soh-re-gateway
+  namespace: istio-system
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+  - hosts:
+    - family.soh.re
+    port:
+      name: https
+      number: 443
+      protocol: HTTPS
+    tls:
+      credentialName: family-soh-re-tls
+      mode: SIMPLE
+  - hosts:
+    - family.soh.re
+    port:
+      name: http
+      number: 80
+      protocol: HTTP
+    tls:
+      httpsRedirect: false
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: family-soh-re-tls
+  namespace: istio-system
+spec:
+  dnsNames:
+  - family.soh.re
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-http
+  secretName: family-soh-re-tls
