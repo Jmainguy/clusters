@@ -26,6 +26,8 @@ spec:
 
         virtualService:
           hosts:
+            - "ronaldlockman.com"
+            - "www.ronaldlockman.com"
             - "ronald.jmainguy.com"
   destination:
     name: k3s.soh.re
