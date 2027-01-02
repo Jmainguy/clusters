@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ronald-jmainguy-com
+  namespace: argocd
+spec:
+  project: default
+  source:
+    chart: jmainguy/helm-webapp
+    repoURL: zot.soh.re
+    targetRevision: 4.2.2
+    helm:
+      values: |
+        name: ronald
+        replicaCount: 1
+        image:
+          repository: zot.soh.re
+          name: jmainguy/ronald.jmainguy.com
+          tag: v1.0.0
+          pullPolicy: Always
+        service:
+          type: ClusterIP
+          port: 80
+          targetPort: 8080
+          name: ronald
+
+        virtualService:
+          hosts:
+            - "ronald.jmainguy.com"
+  destination:
+    name: k3s.soh.re
+    namespace: ronald-jmainguy-com
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+    - ServerSideApply=true
